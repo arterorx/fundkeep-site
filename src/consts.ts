@@ -1052,12 +1052,17 @@ export const NO_BANK_LOGIN_CHECKED = {
  * text changes — the policy itself promises a new date on every revision.
  */
 export const PRIVACY_UPDATED = {
-  // 13.09.2026, twice: a paragraph saying that Safari's App Store banner
-  // exists, and "no content delivery network" replaced — it was literally
-  // untrue, the site is served by Cloudflare, which is one. The штаб's wording:
-  // no third-party CDN for fonts, scripts or images.
-  display: '13 September 2026',
-  machine: '2026-09-13',
+  // 06.12.2026: replaced wholesale for Fundkeep 1.6, which sends anonymous
+  // usage statistics and crash reports through Firebase. The old policy
+  // promised that nothing at all was collected, so a new section alone would
+  // have contradicted the rest of it; the text comes from the app
+  // repository's own Metadata/PrivacyPolicy-1.6.md, which is canonical.
+  //
+  // Before that, 13.09.2026, twice: a paragraph saying that Safari's App Store
+  // banner exists, and "no content delivery network" replaced — it was
+  // literally untrue, the site is served by Cloudflare, which is one.
+  display: '6 December 2026',
+  machine: '2026-12-06',
 } as const;
 
 /**

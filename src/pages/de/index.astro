@@ -2,8 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import AppStoreCta from '../../components/AppStoreCta.astro';
 import { MARKETS, MARKETS_CHECKED, RELEASE, SITE, TRIAL, YNAB } from '../../consts';
-import { homeCluster } from '../../i18n/pages';
-import { BOUGHT_ONCE } from '../../i18n/pages';
+import { BOUGHT_ONCE, homeCluster, PRIVACY } from '../../i18n/pages';
 
 /**
  * Die deutsche Startseite.
@@ -114,9 +113,19 @@ const schema = [
         nicht die richtige App, und das sagen wir lieber vorher.
       </p>
       <p>
-        Es gibt kein Konto, keine Registrierung und keinen Server von uns. Die
-        Daten liegen in deiner eigenen iCloud, und was dort liegt, können wir
-        nicht lesen.
+        Es gibt kein Konto, keine Registrierung und keine Werbung. Dein Budget
+        liegt auf deinen Geräten und, wenn du die Synchronisierung anlässt, in
+        deiner eigenen iCloud — was dort liegt, können wir nicht lesen.
+      </p>
+      <p>
+        Die App sendet anonyme Nutzungsstatistiken und Absturzberichte: welche
+        Bildschirme benutzt werden, Anzahlen in Spannen, wo sie abgestürzt ist
+        — und <strong>nie eine Zahl aus deinem Budget</strong>: keine Beträge,
+        keine Salden, keine Namen von Umschlägen, Konten oder Empfängern.
+        In Europa fragt sie, bevor sie etwas sendet, und in den Einstellungen
+        lässt sich das überall abschalten.{' '}
+        <a href={`/${lang}/${PRIVACY[lang]}`}>Die Datenschutzerklärung</a>{' '}
+        sagt im Einzelnen, was gesendet wird.
       </p>
       
     </div>

@@ -4,25 +4,25 @@ import { CONTACT_EMAIL, PRIVACY_UPDATED, SITE, TRIAL } from '../consts';
 import { privacyCluster } from '../i18n/pages';
 
 /**
- * Written from the facts the app repository already states about itself and
- * has had to defend in writing: `Metadata/ReviewNotes.md` («Privacy: "Data Not
- * Collected" is literal») and the App Privacy answers in
- * `Metadata/AppStore.md`. Those are the canonical claims; this page says the
- * same things to a buyer instead of to a reviewer.
+ * The policy, replaced wholesale on 06.12.2026 for Fundkeep 1.6.
  *
- * There is no PrivacyPolicy.md in the app repository to adapt, which is what
- * SPEC §4 expects to find — noted for the штаб in PROGRESS.md. If one is ever
- * written there, it becomes canonical: change it there first, then here, then
- * bump PRIVACY_UPDATED, because the policy promises a new date on every
- * revision.
+ * WHY THE WHOLE TEXT CHANGED. Until 1.6 this page said the app collected
+ * nothing. 1.6 sends anonymous usage statistics and crash reports through
+ * Firebase, so a new section bolted on to the old text would have contradicted
+ * every other paragraph. The app repository's `Metadata/PrivacyPolicy-1.6.md`
+ * is canonical and this page follows it sentence by sentence; where it carries
+ * a bracket for the штаб to fill, the value used here is named in the commit.
  *
- * Every sentence here is checkable by installing the app or by reading its
- * source. Nothing is aspirational.
+ * What survived unchanged is what is still true and was written about this
+ * website rather than about the app: no cookies, no analytics, no third-party
+ * requests from these pages. The build still fails on a page that fetches
+ * anything from another host, so that part of the claim is enforced rather
+ * than promised.
  */
 
 const title = 'Privacy Policy';
 const description =
-  'Fundkeep collects nothing about you: no account, no analytics, no tracking, no bank logins, no server of ours. Your budget stays on your devices.';
+  'No account, no bank connections, no ads, no tracking. Your budget stays on your devices. Anonymous statistics and crash reports, which you can turn off.';
 
 const schema = [
   {
@@ -58,142 +58,188 @@ const schema = [
 
     <h2>The short version</h2>
     <p>
-      Fundkeep collects nothing about you. There is no account to create, no
-      analytics, no tracking, no advertising identifier, no crash reporting, and
-      no server of ours anywhere. Your budget, your transactions, your accounts
-      and your reports stay on your own devices.
+      {SITE.name} has no account, no bank connections, no advertising and no
+      tracking. Your budget — your amounts, balances, envelopes, accounts,
+      payees and notes — stays on your own devices.
     </p>
     <p>
-      This matters more here than it would in most apps. A budget is a record of
-      what you earn, what you owe and what you are worried about. It is not a
-      thing to hand to a company that keeps data because it might be useful
-      later.
+      From version 1.6, {SITE.name} sends anonymous statistics about how the app
+      is used, and crash reports, so that we can see what works and fix what
+      does not. They never contain your budget. In the EU, the EEA, the UK and
+      Switzerland nothing is sent unless you say yes. Everywhere, you can turn
+      it off in Settings.
     </p>
 
-    <h2>Fundkeep does not connect to your bank</h2>
+    <h2>{SITE.name} does not connect to your bank</h2>
     <p>
       Deliberately, and it is not a feature waiting to be added. There is no
       Plaid or equivalent, no sign-in to a financial institution, and the app
       asks for no credentials of any kind.
     </p>
-    <p>Transactions get into Fundkeep two ways, and only two:</p>
+    <p>Transactions get into {SITE.name} two ways, and only two:</p>
     <ul>
       <li>You type them.</li>
       <li>
         You export a statement from your own bank as a CSV file and pick that
-        file yourself. It is read <strong>on your device</strong>, and you see
-        every row before anything is saved.
+        file yourself. It is read <strong>on your device</strong>, is not kept
+        and is not sent anywhere, and you see every row before anything is
+        saved.
+      </li>
+    </ul>
+
+    <h2>What {SITE.name} stores, and where</h2>
+    <p>
+      Everything you enter — envelopes, groups, accounts, transactions, payees,
+      notes, your pay cycle — is stored on the device you entered it on.
+    </p>
+    <p>
+      If you turn on iCloud sync, your budget is also stored in <strong
+        >your</strong
+      > private iCloud database, under your own Apple Account. We cannot see it.
+      Apple's iCloud terms govern that storage, and we receive no copy of it and
+      no notice of it. Turning sync off keeps everything on the device.
+    </p>
+    <p>
+      The trial's start date and your pay cycle are kept in your own iCloud
+      key-value store, so a new device or a reinstall knows them. We cannot see
+      these either.
+    </p>
+
+    <h2>Anonymous statistics and crash reports</h2>
+    <p>
+      {SITE.name} uses two Google services, <strong>Firebase Analytics</strong> and{' '}
+      <strong>Firebase Crashlytics</strong>.
+    </p>
+    <p><strong>What is sent:</strong></p>
+    <ul>
+      <li>
+        which screens and features are used — for example that the purchase
+        screen was shown, a spend was entered, a statement import finished or
+        sync was turned on;
+      </li>
+      <li>
+        counts in ranges only, such as “6–15 envelopes” or “2–3 spends today”,
+        never the actual numbers;
+      </li>
+      <li>
+        the day of the free trial in ranges, such as “days 8–14”, and whether
+        the app is in its trial, after it, or bought;
+      </li>
+      <li>
+        the app version, the interface language, the pay cycle (monthly, every
+        two weeks or weekly) and whether sync is on;
+      </li>
+      <li>
+        a report if the app crashes: where in the app's code it stopped, the
+        device model and the system version;
+      </li>
+      <li>
+        a random identifier Firebase creates for this installation of the app.
+        It is not your Apple Account, not the advertising identifier and not the
+        device's vendor identifier. Deleting the app removes it;
+      </li>
+      <li>
+        an approximate location (country, region or city), which Google
+        Analytics derives from the connection. Google Analytics does not store
+        the IP address itself.
       </li>
     </ul>
     <p>
-      Bringing a budget over from another app works the same way: you export the
-      file, Fundkeep reads it on the device, and it shows you a reconciliation
-      report before you commit to any of it.
+      <strong>What is never sent:</strong> amounts, balances, envelope, group, account
+      or payee names, notes, the currency, the contents of any file you import or
+      the name of your bank — nothing you type. Every value the app sends comes from
+      a fixed list in the app's code. No statistics are linked to your identity, and
+      none are used for advertising or tracking. The advertising identifier is never
+      read, and {SITE.name} never asks to track you.
     </p>
-
-    <h2>What Fundkeep stores, and where</h2>
-    <p>
-      Everything you enter — envelopes, transactions, accounts, payees, memos,
-      reports — is stored on the device you entered it on.
-    </p>
-    <p>
-      If you leave iCloud sync on, that data is also stored in <strong
-        >your</strong
-      > own private iCloud database, under your own Apple Account. We cannot see
-      it. Apple's iCloud terms govern that storage; we receive no copy of it and
-      no notification about it. Turning sync off in Settings keeps everything on
-      the device.
-    </p>
-
-    <h2>What Fundkeep sends, and to whom</h2>
-    <p>
-      Nothing, except in these two cases, and both are Apple's systems rather
-      than ours:
-    </p>
-    <ol>
+    <p><strong>Your choice:</strong></p>
+    <ul>
       <li>
-        <strong>Buying Fundkeep.</strong> The purchase goes through Apple's App Store.
-        Apple tells the app whether the purchase succeeded. We never see your name,
-        your payment details or your Apple Account.
+        In the EU and the EEA, the United Kingdom and Switzerland, {SITE.name} asks
+        once, after you have set up your budget, before anything is sent. If you
+        say no, Firebase is not started at all.
       </li>
+      <li>Elsewhere, statistics are on from the first launch.</li>
       <li>
-        <strong>iCloud sync, if it is on.</strong> Your budget goes to your own private
-        iCloud database, as described above. Apple also sends a silent signal between
-        your devices to say that something changed; it carries no content of yours,
-        and Fundkeep sends you no notifications.
+        Everywhere, <strong>Settings → Privacy → Share anonymous statistics</strong
+        > turns statistics and crash reports off at once, and back on.
       </li>
-    </ol>
+    </ul>
     <p>
-      Fundkeep has no server. There is nothing for us to log, because nothing
-      reaches us. Budgeting works completely offline.
+      Google processes this data for us under its Firebase and Google Analytics
+      data processing terms. Analytics events are kept for at most two months
+      and crash reports for 90 days, after which Google deletes them.
     </p>
 
-    <h2>On-device intelligence</h2>
+    <h2>Buying {SITE.name}</h2>
     <p>
-      Where Fundkeep uses Apple's on-device models, it uses them <strong
-        >on the device only</strong
-      >. Private Cloud Compute is deliberately not used, so "nothing leaves your
-      device" needs no asterisk and no exception for a clever feature.
+      The purchase goes through Apple's App Store. Apple tells the app whether
+      the purchase succeeded. We never see your name, your payment details or
+      your Apple Account. If statistics are on, Analytics notes that a purchase
+      was started, made, cancelled or restored, and from which screen.
+    </p>
+
+    <h2>Writing to the developer</h2>
+    <p>
+      “Contact the Developer” opens your own mail app with a letter you can read
+      and edit before sending. Nothing is sent unless you send it. If statistics
+      are on, Analytics notes only that the button was pressed.
     </p>
 
     <h2>Third parties</h2>
     <p>
-      There are none. Fundkeep contains no third-party code at all: no analytics
-      SDK, no attribution SDK, no advertising SDK, no crash reporter. The app has
-      zero external dependencies. On the App Store this shows up as the <strong
-        >Data Not Collected</strong
-      > label, and it is accurate rather than optimistic.
+      Apple, for purchases and, if you turn it on, iCloud sync. Google, for the
+      anonymous statistics and crash reports described above, and only while
+      they are on. There is no bank aggregator, no advertising SDK and no
+      attribution SDK, and no data is sold or shared with data brokers.
     </p>
     <p>
-      This website holds to the same rule: no analytics, no cookies, no embedded
-      anything, and no third-party CDN for fonts, scripts or images; the site
-      itself is served by Cloudflare. Every request a page here makes goes to{' '}
-      <code>{SITE.domain}</code> and nowhere else, and the build refuses to
-      publish a page that breaks that. A site that talks about privacy ought to
-      be an example of it.
+      This website is a separate matter, and it holds to the stricter rule: no
+      analytics, no cookies, no embedded anything, and no third-party CDN for
+      fonts, scripts or images; the site itself is served by Cloudflare. Every
+      request a page here makes goes to <code>{SITE.domain}</code> and nowhere else,
+      and the build refuses to publish a page that breaks that. Reading this policy
+      is not counted anywhere.
     </p>
-    {
-      /* Added 13.09.2026 with the Smart App Banner. The sentence above stays
-         true — the page itself fetches nothing from anyone else — but Safari
-         does check with the App Store to draw the banner (Apple's
-         documentation: it appears only where the device supports the app and
-         the app is sold in the visitor's country). A policy this precise
-         owes the reader that, rather than a technicality. */
-    }
     <p>
-      One thing is Apple's rather than ours: on an iPhone or iPad, Safari may
-      show a strip at the top of these pages offering Fundkeep on the App Store.
-      Every page carries the one line that asks for it, and Safari checks with
-      the App Store to decide whether to show it. We receive nothing from that,
-      and closing the strip keeps it closed.
+      One thing on these pages is Apple's rather than ours: on an iPhone or
+      iPad, Safari may show a strip at the top offering {SITE.name} on the App Store.
+      Every page carries the one line that asks for it, and Safari checks with the
+      App Store to decide whether to show it. We receive nothing from that, and closing
+      the strip keeps it closed.
     </p>
 
     <h2>Children</h2>
-    <p>Fundkeep does not collect data from anyone, of any age.</p>
+    <p>
+      {SITE.name} is not directed at children, and nothing it collects identifies
+      anyone, at any age.
+    </p>
 
     <h2>What you can do</h2>
     <ul>
+      <li>Turn off statistics and crash reports in Settings → Privacy.</li>
       <li>
-        Export everything to CSV at any time — including after the {TRIAL.days}-day
-        trial ends, and including before you have bought the app. Your own records
-        are never held behind a purchase.
+        Export your whole budget as CSV at any time, in Settings — even after
+        the {TRIAL.days}-day trial ends, and before you have bought the app.
       </li>
       <li>Delete a transaction, an envelope or an account inside the app.</li>
-      <li>Turn off iCloud sync in Settings to keep everything local.</li>
+      <li>Turn off iCloud sync in Settings to keep everything on the device.</li>
       <li>
-        Delete the app to remove all local data. To remove synced data, delete
-        Fundkeep's data from iCloud in your system settings.
+        Delete the app to remove all local data and its statistics identifier.
+        To remove synced data, delete {SITE.name}'s data from iCloud in your system
+        settings.
       </li>
     </ul>
     <p>
-      Since we hold no data about you, there is nothing for us to send you a copy
-      of, and nothing for us to delete on request.
+      The statistics are anonymous and we cannot tie them to a person. So we
+      cannot find “your” data to send you a copy or delete it on request.
+      Turning statistics off stops anything more from being sent.
     </p>
 
     <h2>Changes</h2>
     <p>
-      If this policy ever changes, the updated version will appear at this
-      address with a new date at the top.
+      If this policy changes, the updated version will appear at this address
+      with a new date at the top.
     </p>
 
     <h2>Contact</h2>

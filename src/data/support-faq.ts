@@ -74,8 +74,13 @@ export const SUPPORT_FAQ: FaqItem[] = [
     },
   },
   {
+    q: 'Does Fundkeep collect data about me?',
+    a: 'Your budget never leaves your devices. No bank logins, no ads. From version 1.6 the app sends anonymous usage statistics and crash reports — which screens are used, counts in ranges, where it crashed — and never a figure from your budget: no amounts, no balances, no envelope, account or payee names, nothing you type. In Europe the app asks first; Settings → Privacy turns them off anywhere.',
+    link: { href: '/privacy', label: 'What is sent, in full' },
+  },
+  {
     q: 'If I email support, can you see my budget?',
-    a: `No. Fundkeep has no server and no account, so there is nothing for us to look up. We only ever see what you choose to put in the message yourself — please do not send account numbers or statements to ${CONTACT_EMAIL} unless they are genuinely needed to explain the problem.`,
+    a: `No. Your budget is on your devices, and the statistics the app sends carry nothing from it, so there is nothing for us to look up. We only ever see what you choose to put in the message yourself — please do not send account numbers or statements to ${CONTACT_EMAIL} unless they are genuinely needed to explain the problem.`,
   },
   {
     q: 'How do I report a bug?',

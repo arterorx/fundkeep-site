@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import AppStoreCta from '../../components/AppStoreCta.astro';
 import { MARKETS, MARKETS_CHECKED, RELEASE, SITE, TRIAL, YNAB } from '../../consts';
-import { BOUGHT_ONCE, homeCluster } from '../../i18n/pages';
+import { BOUGHT_ONCE, homeCluster, PRIVACY } from '../../i18n/pages';
 
 /**
  * 日本語のトップページ。
@@ -108,8 +108,18 @@ const schema = [
         合っています。そのときの答えは私たちではありません。
       </p>
       <p>
-        アカウントも登録もなく、こちらのサーバーもありません。データは利用者
-        自身の iCloud にあり、そこにあるものを私たちは読めません。
+        アカウントも登録も広告もありません。家計はあなたのデバイスにあり、同期を
+        入れている場合はあなた自身の iCloud にもあります。そこにあるものを私たちは
+        読めません。
+      </p>
+      <p>
+        アプリは匿名の利用統計とクラッシュレポートを送ります。どの画面が使われたか、
+        件数の範囲、どこで落ちたか——そして
+        <strong>家計の数字は一つも送りません</strong>。金額も、残高も、封筒・口座・
+        支払先の名前も送りません。ヨーロッパでは送信の前に確認し、どの国でも設定で
+        オフにできます。送られる内容は
+        <a href={`/${lang}/${PRIVACY[lang]}`}>プライバシーポリシー</a>
+        に詳しく書いています。
       </p>
       
     </div>

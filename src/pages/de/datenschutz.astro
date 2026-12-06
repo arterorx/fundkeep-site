@@ -5,22 +5,18 @@ import { formatDate } from '../../i18n/config';
 import { privacyCluster } from '../../i18n/pages';
 
 /**
- * Die Datenschutzerklärung auf Deutsch.
- *
- * Übersetzt aus der englischen Fassung, die bei Apple hinterlegt ist und die
- * maßgebliche bleibt — das steht auch oben auf der Seite. Eine Übersetzung,
- * die sich unbemerkt von der hinterlegten Fassung entfernt, wäre genau die
- * Art von Unschärfe, die eine Datenschutzerklärung nicht haben darf.
- *
- * Inhaltlich wird nichts hinzugefügt und nichts weggelassen: dieselben
- * Abschnitte, dieselben Aussagen, dieselbe Reihenfolge.
+ * Die Datenschutzerklärung auf Deutsch, am 06.12.2026 vollständig ersetzt:
+ * Fundkeep 1.6 sendet anonyme Nutzungsstatistiken und Absturzberichte über
+ * Firebase. Übersetzt aus der englischen Fassung, die bei Apple hinterlegt
+ * ist und maßgeblich bleibt. Inhaltlich wird nichts hinzugefügt und nichts
+ * weggelassen.
  */
 
 const lang = 'de' as const;
 
 const title = 'Datenschutzerklärung';
 const description =
-  'Fundkeep sammelt nichts über dich: kein Konto, keine Analyse, kein Tracking, keine Bankzugänge, kein Server von uns. Dein Budget bleibt auf deinen Geräten.';
+  'Kein Konto, keine Bankverbindung, keine Werbung, kein Tracking. Dein Budget bleibt auf deinen Geräten. Anonyme Statistiken, jederzeit abschaltbar.';
 
 const schema = [
   {
@@ -60,116 +56,205 @@ const schema = [
 
     <h2>Die Kurzfassung</h2>
     <p>
-      Fundkeep sammelt nichts über dich. Es gibt kein Konto anzulegen, keine
-      Analyse, kein Tracking, keine Werbe-ID, keine Absturzberichte und nirgends
-      einen Server von uns. Dein Budget, deine Umsätze, deine Konten und deine
-      Berichte bleiben auf deinen eigenen Geräten.
+      {SITE.name} hat kein Konto, keine Bankverbindungen, keine Werbung und kein
+      Tracking. Dein Budget — deine Beträge, Salden, Umschläge, Konten,
+      Empfänger und Notizen — bleibt auf deinen eigenen Geräten.
     </p>
     <p>
-      Das wiegt hier schwerer als bei den meisten Apps. Ein Budget ist eine
-      Aufzeichnung dessen, was du verdienst, was du schuldest und worüber du
-      dir Sorgen machst. So etwas gibt man nicht einem Unternehmen, das Daten
-      aufhebt, weil sie später nützlich sein könnten.
+      Ab Version 1.6 sendet {SITE.name} anonyme Statistiken darüber, wie die App
+      benutzt wird, und Absturzberichte, damit wir sehen, was funktioniert, und
+      reparieren, was nicht funktioniert. Dein Budget ist darin nie enthalten.
+      In der EU, im EWR, im Vereinigten Königreich und in der Schweiz wird
+      nichts gesendet, solange du nicht zustimmst. Überall lässt es sich in den
+      Einstellungen abschalten.
     </p>
 
-    <h2>Fundkeep verbindet sich nicht mit deiner Bank</h2>
+    <h2>{SITE.name} verbindet sich nicht mit deiner Bank</h2>
     <p>
       Mit Absicht, und es ist keine Funktion, die noch kommt. Es gibt kein Plaid
       oder Vergleichbares, keine Anmeldung bei einem Finanzinstitut, und die App
       fragt nach keinerlei Zugangsdaten.
     </p>
-    <p>Umsätze kommen auf genau zwei Wegen in Fundkeep:</p>
+    <p>Umsätze kommen auf genau zwei Wegen in {SITE.name}:</p>
     <ul>
       <li>Du tippst sie ein.</li>
       <li>
         Du exportierst einen Auszug deiner Bank als CSV-Datei und wählst diese
         Datei selbst aus. Sie wird <strong>auf deinem Gerät</strong> gelesen,
-        und du siehst jede Zeile, bevor etwas gespeichert wird.
+        wird nicht gespeichert und nirgendwohin gesendet, und du siehst jede
+        Zeile, bevor etwas gespeichert wird.
+      </li>
+    </ul>
+
+    <h2>Was {SITE.name} speichert, und wo</h2>
+    <p>
+      Alles, was du einträgst — Umschläge, Gruppen, Konten, Umsätze, Empfänger,
+      Notizen, dein Zahlungsrhythmus — wird auf dem Gerät gespeichert, auf dem
+      du es eingetragen hast.
+    </p>
+    <p>
+      Wenn du die iCloud-Synchronisierung einschaltest, liegt dein Budget
+      zusätzlich in <strong>deiner</strong> privaten iCloud-Datenbank unter
+      deinem Apple-Account. Wir können es nicht sehen. Für diese Speicherung
+      gelten Apples iCloud-Bedingungen; wir bekommen keine Kopie davon und keine
+      Benachrichtigung darüber. Schaltest du die Synchronisierung ab, bleibt
+      alles auf dem Gerät.
+    </p>
+    <p>
+      Das Startdatum der Testzeit und dein Zahlungsrhythmus liegen in deinem
+      eigenen iCloud-Schlüsselspeicher, damit ein neues Gerät oder eine
+      Neuinstallation sie kennt. Auch die können wir nicht sehen.
+    </p>
+
+    <h2>Anonyme Statistiken und Absturzberichte</h2>
+    <p>
+      {SITE.name} nutzt zwei Google-Dienste,{' '}
+      <strong>Firebase Analytics</strong> und{' '}
+      <strong>Firebase Crashlytics</strong>.
+    </p>
+    <p><strong>Was gesendet wird:</strong></p>
+    <ul>
+      <li>
+        welche Bildschirme und Funktionen benutzt werden — zum Beispiel, dass
+        der Kaufbildschirm gezeigt wurde, eine Ausgabe eingetragen wurde, ein
+        Kontoauszug-Import fertig wurde oder die Synchronisierung
+        eingeschaltet wurde;
+      </li>
+      <li>
+        Anzahlen nur in Spannen, etwa „6–15 Umschläge“ oder „2–3 Ausgaben
+        heute“, nie die tatsächlichen Zahlen;
+      </li>
+      <li>
+        der Tag der kostenlosen Testzeit in Spannen, etwa „Tage 8–14“, und ob
+        die App in der Testzeit ist, danach, oder gekauft;
+      </li>
+      <li>
+        die App-Version, die Sprache der Oberfläche, der Zahlungsrhythmus
+        (monatlich, alle zwei Wochen oder wöchentlich) und ob die
+        Synchronisierung an ist;
+      </li>
+      <li>
+        ein Bericht, wenn die App abstürzt: an welcher Stelle im Code sie
+        stehen geblieben ist, das Gerätemodell und die Systemversion;
+      </li>
+      <li>
+        eine zufällige Kennung, die Firebase für diese Installation der App
+        erzeugt. Sie ist nicht dein Apple-Account, nicht die Werbekennung und
+        nicht die Hersteller-Kennung des Geräts. Löschst du die App, ist sie
+        weg;
+      </li>
+      <li>
+        ein ungefährer Ort (Land, Region oder Stadt), den Google Analytics aus
+        der Verbindung ableitet. Google Analytics speichert die IP-Adresse
+        selbst nicht.
       </li>
     </ul>
     <p>
-      Ein Budget aus einer anderen App zu übernehmen funktioniert genauso: du
-      exportierst die Datei, Fundkeep liest sie auf dem Gerät und zeigt dir
-      einen Abgleichbericht, bevor du irgendetwas übernimmst.
+      <strong>Was nie gesendet wird:</strong> Beträge, Salden, Namen von Umschlägen,
+      Gruppen, Konten oder Empfängern, Notizen, die Währung, der Inhalt einer importierten
+      Datei oder der Name deiner Bank — nichts, was du tippst. Jeder Wert, den die
+      App sendet, stammt aus einer festen Liste in ihrem Code. Keine Statistik ist
+      mit deiner Identität verknüpft, und keine wird für Werbung oder Tracking benutzt.
+      Die Werbekennung wird nie gelesen, und {SITE.name} fragt nie danach, dich zu
+      verfolgen.
+    </p>
+    <p><strong>Deine Wahl:</strong></p>
+    <ul>
+      <li>
+        In der EU und im EWR, im Vereinigten Königreich und in der Schweiz
+        fragt {SITE.name} ein Mal, nachdem du dein Budget eingerichtet hast, und
+        bevor irgendetwas gesendet wird. Sagst du nein, wird Firebase gar nicht
+        erst gestartet.
+      </li>
+      <li>Anderswo sind die Statistiken ab dem ersten Start an.</li>
+      <li>
+        Überall schaltet{' '}
+        <strong>Einstellungen → Datenschutz → Anonyme Statistiken teilen</strong
+        > Statistiken und Absturzberichte auf einmal ab — und wieder an.
+      </li>
+    </ul>
+    <p>
+      Google verarbeitet diese Daten für uns nach seinen
+      Auftragsverarbeitungsbedingungen für Firebase und Google Analytics.
+      Analytics-Ereignisse werden höchstens zwei Monate aufbewahrt,
+      Absturzberichte 90 Tage; danach löscht Google sie.
     </p>
 
-    <h2>Was Fundkeep speichert, und wo</h2>
+    <h2>{SITE.name} kaufen</h2>
     <p>
-      Alles, was du einträgst — Umschläge, Umsätze, Konten, Empfänger, Notizen,
-      Berichte — wird auf dem Gerät gespeichert, auf dem du es eingetragen hast.
-    </p>
-    <p>
-      Wenn du die iCloud-Synchronisierung anlässt, liegen diese Daten zusätzlich
-      in <strong>deiner</strong> eigenen privaten iCloud-Datenbank unter deinem
-      Apple-Account. Wir können sie nicht sehen. Für diese Speicherung gelten
-      Apples iCloud-Bedingungen; wir bekommen keine Kopie davon und keine
-      Benachrichtigung darüber. Schaltest du die Synchronisierung in den
-      Einstellungen ab, bleibt alles auf dem Gerät.
-    </p>
-    <p>
-      Fundkeep hat keinen Server. Es gibt nichts, was wir protokollieren
-      könnten, weil uns nichts erreicht. Budgetieren funktioniert vollständig
-      offline.
+      Der Kauf läuft über Apples App Store. Apple teilt der App mit, ob der Kauf
+      geklappt hat. Wir sehen nie deinen Namen, deine Zahlungsdaten oder deinen
+      Apple-Account. Sind die Statistiken an, vermerkt Analytics, dass ein Kauf
+      begonnen, abgeschlossen, abgebrochen oder wiederhergestellt wurde, und von
+      welchem Bildschirm aus.
     </p>
 
-    <h2>Intelligenz auf dem Gerät</h2>
+    <h2>An den Entwickler schreiben</h2>
     <p>
-      Wo Fundkeep Apples Modelle nutzt, nutzt es sie <strong
-        >ausschließlich auf dem Gerät</strong
-      >. Private Cloud Compute wird bewusst nicht verwendet, damit „nichts
-      verlässt dein Gerät“ ohne Sternchen und ohne Ausnahme für eine clevere
-      Funktion auskommt.
+      „Dem Entwickler schreiben“ öffnet deine eigene Mail-App mit einem Brief,
+      den du vor dem Senden lesen und ändern kannst. Nichts wird gesendet,
+      solange du es nicht sendest. Sind die Statistiken an, vermerkt Analytics
+      nur, dass der Knopf gedrückt wurde.
     </p>
 
     <h2>Dritte</h2>
     <p>
-      Es gibt keine. In Fundkeep steckt überhaupt kein fremder Code: kein
-      Analyse-SDK, kein Attributions-SDK, kein Werbe-SDK, kein Absturzmelder.
-      Die App hat null externe Abhängigkeiten. Im App Store erscheint das als
-      Kennzeichnung <strong>Keine Daten erfasst</strong>, und das ist genau so
-      gemeint und nicht optimistisch.
+      Apple, für Käufe und — wenn du sie einschaltest — die
+      iCloud-Synchronisierung. Google, für die oben beschriebenen anonymen
+      Statistiken und Absturzberichte, und nur solange sie an sind. Es gibt
+      keinen Bank-Aggregator, kein Werbe-SDK und kein Attributions-SDK, und es
+      werden keine Daten verkauft oder an Datenhändler weitergegeben.
     </p>
     <p>
-      Diese Website hält sich an dieselbe Regel: keine Analyse, keine Cookies,
-      nichts Eingebettetes und kein fremdes CDN für Schriften, Skripte oder
-      Bilder; ausgeliefert wird die Seite von Cloudflare. Jede Anfrage, die eine
-      Seite hier stellt, geht an <code>{SITE.domain}</code> und sonst nirgendwo,
-      und die Sicherung beim Bauen weigert sich, eine Seite zu veröffentlichen,
-      die das bricht. Eine Seite, die über Datenschutz spricht, sollte ein
-      Beispiel dafür sein.
+      Diese Website ist eine Sache für sich und hält sich an die strengere
+      Regel: keine Analyse, keine Cookies, nichts Eingebettetes und kein fremdes
+      CDN für Schriften, Skripte oder Bilder; ausgeliefert wird sie von
+      Cloudflare. Jede Anfrage, die eine Seite hier stellt, geht an{' '}
+      <code>{SITE.domain}</code> und sonst nirgendwohin, und die Sicherung beim
+      Bauen weigert sich, eine Seite zu veröffentlichen, die das bricht. Dass du
+      diese Erklärung liest, wird nirgendwo gezählt.
     </p>
     <p>
-      Eines gehört Apple und nicht uns: auf iPhone und iPad kann Safari oben auf
-      diesen Seiten einen Streifen zeigen, der Fundkeep im App Store anbietet.
-      Jede Seite trägt die eine Zeile, die darum bittet, und Safari fragt beim
-      App Store nach, ob der Streifen erscheinen soll. Wir bekommen daraus
-      nichts, und wer ihn schließt, hat ihn geschlossen.
+      Eines auf diesen Seiten gehört Apple und nicht uns: auf iPhone und iPad
+      kann Safari oben einen Streifen zeigen, der {SITE.name} im App Store
+      anbietet. Jede Seite trägt die eine Zeile, die darum bittet, und Safari
+      fragt beim App Store nach, ob der Streifen erscheinen soll. Wir bekommen
+      daraus nichts, und wer ihn schließt, hat ihn geschlossen.
     </p>
 
     <h2>Kinder</h2>
-    <p>Fundkeep erhebt von niemandem Daten, in keinem Alter.</p>
+    <p>
+      {SITE.name} richtet sich nicht an Kinder und erhebt nichts, was
+      irgendjemanden identifiziert, in keinem Alter.
+    </p>
 
     <h2>Was du tun kannst</h2>
     <ul>
       <li>
-        Jederzeit alles als CSV exportieren — auch nach Ablauf der{' '}
-        {TRIAL.days}-tägigen Testzeit und auch, bevor du die App gekauft hast.
-        Deine eigenen Aufzeichnungen liegen nie hinter einem Kauf.
+        Statistiken und Absturzberichte in Einstellungen → Datenschutz
+        abschalten.
+      </li>
+      <li>
+        Dein ganzes Budget jederzeit in den Einstellungen als CSV exportieren —
+        auch nach Ablauf der {TRIAL.days}-tägigen Testzeit und bevor du die App
+        gekauft hast.
       </li>
       <li>Einen Umsatz, einen Umschlag oder ein Konto in der App löschen.</li>
       <li>
         Die iCloud-Synchronisierung in den Einstellungen abschalten, damit alles
-        lokal bleibt.
+        auf dem Gerät bleibt.
       </li>
       <li>
-        Die App löschen, um alle lokalen Daten zu entfernen. Synchronisierte
-        Daten entfernst du, indem du die Fundkeep-Daten in den
-        Systemeinstellungen aus iCloud löschst.
+        Die App löschen, um alle lokalen Daten und ihre Statistik-Kennung zu
+        entfernen. Synchronisierte Daten entfernst du, indem du die
+        {' '}{SITE.name}-Daten in den Systemeinstellungen aus iCloud löschst.
       </li>
     </ul>
     <p>
-      Da wir keine Daten über dich halten, gibt es nichts, wovon wir dir eine
-      Kopie schicken könnten, und nichts, was wir auf Anfrage löschen könnten.
+      Die Statistiken sind anonym, und wir können sie keiner Person zuordnen.
+      Deshalb können wir „deine“ Daten nicht finden, um dir eine Kopie zu
+      schicken oder sie auf Anfrage zu löschen. Die Statistiken abzuschalten
+      beendet, dass noch etwas gesendet wird.
     </p>
 
     <h2>Änderungen</h2>

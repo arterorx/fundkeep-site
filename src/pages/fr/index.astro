@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import AppStoreCta from '../../components/AppStoreCta.astro';
 import { MARKETS, MARKETS_CHECKED, RELEASE, SITE, TRIAL, YNAB } from '../../consts';
-import { BOUGHT_ONCE, homeCluster } from '../../i18n/pages';
+import { BOUGHT_ONCE, homeCluster, PRIVACY } from '../../i18n/pages';
 
 /**
  * La page d'accueil française. Les montants sont ceux de l'App Store français
@@ -108,9 +108,19 @@ const schema = [
         nous.
       </p>
       <p>
-        Pas de compte, pas d'inscription, aucun serveur chez nous. Les données
-        vivent dans votre propre iCloud, et ce qui s'y trouve, nous ne pouvons
-        pas le lire.
+        Pas de compte, pas d'inscription, aucune publicité. Votre budget vit sur
+        vos appareils et, si vous laissez la synchronisation active, dans votre
+        propre iCloud — ce qui s'y trouve, nous ne pouvons pas le lire.
+      </p>
+      <p>
+        L'application envoie des statistiques d'usage anonymes et des rapports
+        de plantage : quels écrans sont utilisés, des comptages par tranches, où
+        elle s'est arrêtée — et <strong>jamais un chiffre de votre budget</strong>
+        : ni montants, ni soldes, ni noms d'enveloppes, de comptes ou de
+        bénéficiaires. En Europe elle demande avant d'envoyer quoi que ce soit,
+        et les réglages permettent partout de tout désactiver.{' '}
+        <a href={`/${lang}/${PRIVACY[lang]}`}>La politique de confidentialité</a>{' '}
+        détaille ce qui est envoyé.
       </p>
       
     </div>

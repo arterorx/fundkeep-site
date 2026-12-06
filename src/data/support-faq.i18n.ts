@@ -66,8 +66,13 @@ const de: FaqItem[] = [
     },
   },
   {
+    q: 'Sammelt Fundkeep Daten über mich?',
+    a: 'Dein Budget verlässt deine Geräte nie. Keine Bankzugänge, keine Werbung. Ab Version 1.6 sendet die App anonyme Nutzungsstatistiken und Absturzberichte — welche Bildschirme benutzt werden, Anzahlen in Spannen, wo sie abgestürzt ist — und nie eine Zahl aus deinem Budget: keine Beträge, keine Salden, keine Namen von Umschlägen, Konten oder Empfängern, nichts, was du tippst. In Europa fragt die App vorher; Einstellungen → Datenschutz schaltet es überall ab.',
+    link: { href: '/de/datenschutz', label: 'Was genau gesendet wird' },
+  },
+  {
     q: 'Wenn ich an den Support schreibe, seht ihr dann mein Budget?',
-    a: `Nein. Fundkeep hat keinen Server und kein Konto, es gibt also nichts nachzuschlagen. Wir sehen nur, was du selbst in die Nachricht schreibst — bitte schick keine Kontonummern oder Auszüge an ${CONTACT_EMAIL}, solange sie nicht wirklich nötig sind, um das Problem zu erklären.`,
+    a: `Nein. Dein Budget liegt auf deinen Geräten, und die Statistiken, die die App sendet, enthalten nichts daraus — es gibt also nichts nachzuschlagen. Wir sehen nur, was du selbst in die Nachricht schreibst — bitte schick keine Kontonummern oder Auszüge an ${CONTACT_EMAIL}, solange sie nicht wirklich nötig sind, um das Problem zu erklären.`,
   },
   {
     q: 'Wie melde ich einen Fehler?',
@@ -121,8 +126,13 @@ const fr: FaqItem[] = [
     },
   },
   {
+    q: 'Fundkeep collecte-t-il des données sur moi ?',
+    a: 'Votre budget ne quitte jamais vos appareils. Aucun identifiant bancaire, aucune publicité. Depuis la version 1.6, l’application envoie des statistiques d’usage anonymes et des rapports de plantage — quels écrans sont utilisés, des comptages par tranches, où elle s’est arrêtée — et jamais un chiffre de votre budget : ni montants, ni soldes, ni noms d’enveloppes, de comptes ou de bénéficiaires, rien de ce que vous tapez. En Europe, l’app demande d’abord ; Réglages → Confidentialité désactive tout, partout.',
+    link: { href: '/fr/confidentialite', label: 'Le détail de ce qui est envoyé' },
+  },
+  {
     q: 'Si j’écris à l’assistance, voyez-vous mon budget ?',
-    a: `Non. Fundkeep n’a ni serveur ni compte : il n’y a rien à consulter. Nous ne voyons que ce que vous mettez vous-même dans le message — merci de ne pas envoyer de numéros de compte ni de relevés à ${CONTACT_EMAIL} s’ils ne sont pas vraiment nécessaires pour expliquer le problème.`,
+    a: `Non. Votre budget est sur vos appareils, et les statistiques envoyées par l’app n’en contiennent rien : il n’y a rien à consulter. Nous ne voyons que ce que vous mettez vous-même dans le message — merci de ne pas envoyer de numéros de compte ni de relevés à ${CONTACT_EMAIL} s’ils ne sont pas vraiment nécessaires pour expliquer le problème.`,
   },
   {
     q: 'Comment signaler un bug ?',
@@ -176,8 +186,13 @@ const ja: FaqItem[] = [
     },
   },
   {
+    q: '私についてのデータを集めていますか？',
+    a: '家計があなたのデバイスから出ることはありません。銀行ログインも広告もありません。バージョン1.6から、アプリは匿名の利用統計とクラッシュレポートを送ります。どの画面が使われたか、件数の範囲、どこで落ちたか——そして家計の数字は一つも送りません。金額も、残高も、封筒・口座・支払先の名前も、入力したものは何も送りません。ヨーロッパでは先に確認し、設定 → プライバシーでどの国でもオフにできます。',
+    link: { href: '/ja/privacy', label: '送られる内容の全文' },
+  },
+  {
     q: 'サポートにメールしたら、家計の中身は見えますか？',
-    a: `いいえ。Fundkeep にはサーバーもアカウントもないので、調べようがありません。見えるのは、あなたがメッセージに自分で書いた内容だけです。問題の説明に本当に必要でないかぎり、口座番号や明細を ${CONTACT_EMAIL} に送らないでください。`,
+    a: `いいえ。家計はあなたのデバイスにあり、アプリが送る統計にはその中身が含まれないので、調べようがありません。見えるのは、あなたがメッセージに自分で書いた内容だけです。問題の説明に本当に必要でないかぎり、口座番号や明細を ${CONTACT_EMAIL} に送らないでください。`,
   },
   {
     q: '不具合はどう報告すればいいですか？',

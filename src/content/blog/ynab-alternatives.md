@@ -74,9 +74,12 @@ in-app purchase called Envy All Access. It never connects to a bank — its
 developer says so plainly — and it syncs between your own devices through iCloud.
 
 We charge several times what Envy charges for something that, from the outside,
-does the same job. Our case is the Mac app, the YNAB migration with a
-reconciliation report you read before anything is saved, and no third-party code
-anywhere in the app. Whether that is worth the difference is genuinely your call,
+does the same job. Our case is the Mac app and the YNAB migration with a
+reconciliation report you read before anything is saved. Envy wins a point back
+here: it carries no third-party code at all, and since 1.6 we carry Firebase for
+anonymous statistics and crash reports — never a figure from your budget, and
+switchable off, but it is there and Envy's is not.
+Whether the difference is worth the money is genuinely your call,
 and our fourteen days are free precisely so you can make it without taking our
 word for anything.
 

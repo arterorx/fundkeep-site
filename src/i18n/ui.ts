@@ -5,6 +5,13 @@
  * missing or invented key fails `astro check` rather than shipping an English
  * word into the middle of a German page.
  *
+ * The footer line changed on 06.12.2026: it used to end "no server of ours",
+ * which stopped being the whole truth when 1.6 began sending anonymous
+ * statistics to Firebase. What it claims now is the claim the app and the
+ * store listing make — the budget itself never leaves the device — and the
+ * statistics are described where there is room to describe them properly,
+ * on the home page and in the policy.
+ *
  * Tone and terms follow the app's own store listings, which are already
  * localised: German uses "du" and "Umschlag-Budget", French "vous" and
  * "Budget Enveloppes", Japanese the polite です/ます form. The site and the
@@ -22,7 +29,7 @@ const en = {
   'nav.privacy': 'Privacy',
   skipLink: 'Skip to content',
   'footer.note':
-    'Fundkeep keeps your budget on your own devices. No account, no bank logins, no server of ours.',
+    'Your budget never leaves your devices. No account, no bank logins, no ads.',
   'footer.legal':
     'Apple, the Apple logo, App Store, Apple Watch, iCloud, iPad, iPadOS, iPhone, Mac, macOS and Safari are trademarks of Apple Inc.',
   'lang.label': 'Language',
@@ -50,7 +57,7 @@ const de = {
   'nav.privacy': 'Datenschutz',
   skipLink: 'Zum Inhalt springen',
   'footer.note':
-    'Fundkeep behält dein Budget auf deinen eigenen Geräten. Kein Konto, keine Bankzugänge, kein Server von uns.',
+    'Dein Budget verlässt deine Geräte nie. Kein Konto, keine Bankzugänge, keine Werbung.',
   'footer.legal':
     'Apple, das Apple-Logo, App Store, Apple Watch, iCloud, iPad, iPadOS, iPhone, Mac, macOS und Safari sind Marken von Apple Inc.',
   'lang.label': 'Sprache',
@@ -76,7 +83,7 @@ const fr = {
   'nav.privacy': 'Confidentialité',
   skipLink: 'Aller au contenu',
   'footer.note':
-    'Fundkeep garde votre budget sur vos propres appareils. Aucun compte, aucun identifiant bancaire, aucun serveur chez nous.',
+    'Votre budget ne quitte jamais vos appareils. Aucun compte, aucun identifiant bancaire, aucune publicité.',
   'footer.legal':
     'Apple, le logo Apple, App Store, Apple Watch, iCloud, iPad, iPadOS, iPhone, Mac, macOS et Safari sont des marques d’Apple Inc.',
   'lang.label': 'Langue',
@@ -102,7 +109,7 @@ const ja = {
   'nav.privacy': 'プライバシー',
   skipLink: '本文へスキップ',
   'footer.note':
-    'Fundkeepは家計を自分のデバイスの中だけに保ちます。アカウントなし、銀行ログインなし、こちらのサーバーもありません。',
+    '家計があなたのデバイスから出ることはありません。アカウントなし、銀行ログインなし、広告なし。',
   'footer.legal':
     'Apple、Appleロゴ、App Store、Apple Watch、iCloud、iPad、iPadOS、iPhone、Mac、macOS、SafariはApple Inc.の商標です。',
   'lang.label': '言語',
