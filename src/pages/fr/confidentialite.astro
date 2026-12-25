@@ -58,7 +58,8 @@ const schema = [
       {SITE.name} n'a pas de compte, pas de connexion bancaire, pas de publicité
       et pas de suivi. Votre budget — vos montants, vos soldes, vos enveloppes,
       vos comptes, vos bénéficiaires et vos notes — reste sur vos propres
-      appareils.
+      appareils et, si vous activez la synchronisation, dans votre propre iCloud
+      privé.
     </p>
     <p>
       À partir de la version 1.6, {SITE.name} envoie des statistiques anonymes
@@ -100,9 +101,15 @@ const schema = [
       Désactiver la synchronisation garde tout sur l'appareil.
     </p>
     <p>
-      La date de début de l'essai et votre cycle de paie sont conservés dans
+      La date de début de l'essai, votre cycle de paie et votre choix d'être
+      rappelé ou non sont conservés dans
       votre propre espace clé-valeur iCloud, pour qu'un nouvel appareil ou une
       réinstallation les connaisse. Ceux-là non plus, nous ne les voyons pas.
+    </p>
+    <p>
+      Les rappels sont créés sur votre appareil, par votre appareil. Aucun serveur
+      n'intervient, et ils ne montrent jamais un montant, une enveloppe ou un
+      bénéficiaire.
     </p>
 
     <h2>Les textes écrits sur votre appareil</h2>
@@ -117,7 +124,8 @@ const schema = [
     <p>
       {SITE.name} utilise deux services Google,{' '}
       <strong>Firebase Analytics</strong> et{' '}
-      <strong>Firebase Crashlytics</strong>.
+      <strong>Firebase Crashlytics</strong>, et, à partir de la version 1.7, un
+      troisième, <strong>Firebase Remote Config</strong>.
     </p>
     <p><strong>Ce qui est envoyé :</strong></p>
     <ul>
@@ -131,8 +139,19 @@ const schema = [
         « 2–3 dépenses aujourd'hui », jamais les nombres réels ;
       </li>
       <li>
-        le jour de l'essai gratuit par tranches, comme « jours 8–14 », et si
-        l'application est en essai, après l'essai, ou achetée ;
+        le jour de l'essai gratuit par tranches, comme « jours 8–14 », la
+        durée de l'essai, et si l'application montre le budget d'exemple, est en
+        essai, après l'essai, ou achetée ;
+      </li>
+      <li>
+        quelles étapes du premier guide ont été faites ou passées, et si des rappels
+        ont été choisis (chaque soir, une fois par semaine ou aucun) ;
+      </li>
+      <li>
+        à partir de la version 1.7, une requête à Firebase Remote Config demandant
+        quelle version de l'écran d'achat afficher. Elle contient l'identifiant
+        aléatoire décrit ci-dessous, la version de l'app et du système, ainsi que
+        la langue, le pays et le fuseau horaire de l'appareil ;
       </li>
       <li>
         la version de l'app, la langue de l'interface, le cycle de paie

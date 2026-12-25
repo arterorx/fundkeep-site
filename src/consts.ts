@@ -1052,6 +1052,10 @@ export const NO_BANK_LOGIN_CHECKED = {
  * text changes — the policy itself promises a new date on every revision.
  */
 export const PRIVACY_UPDATED = {
+  // 25.12.2026: Fundkeep 1.7 — Firebase Remote Config, the guide's steps and
+  // the reminder choice among the statistics, and a line on reminders made on
+  // the device (app repository, Metadata/PrivacyPolicy-1.7.md).
+  //
   // 06.12.2026: replaced wholesale for Fundkeep 1.6, which sends anonymous
   // usage statistics and crash reports through Firebase. The old policy
   // promised that nothing at all was collected, so a new section alone would
@@ -1061,8 +1065,8 @@ export const PRIVACY_UPDATED = {
   // Before that, 13.09.2026, twice: a paragraph saying that Safari's App Store
   // banner exists, and "no content delivery network" replaced — it was
   // literally untrue, the site is served by Cloudflare, which is one.
-  display: '6 December 2026',
-  machine: '2026-12-06',
+  display: '25 December 2026',
+  machine: '2026-12-25',
 } as const;
 
 /**

@@ -60,7 +60,8 @@ const schema = [
     <p>
       {SITE.name} has no account, no bank connections, no advertising and no
       tracking. Your budget — your amounts, balances, envelopes, accounts,
-      payees and notes — stays on your own devices.
+      payees and notes — stays on your own devices and, if you turn on sync, in
+      your own private iCloud.
     </p>
     <p>
       From version 1.6, {SITE.name} sends anonymous statistics about how the app
@@ -100,9 +101,13 @@ const schema = [
       no notice of it. Turning sync off keeps everything on the device.
     </p>
     <p>
-      The trial's start date and your pay cycle are kept in your own iCloud
-      key-value store, so a new device or a reinstall knows them. We cannot see
-      these either.
+      The trial's start date, your pay cycle and whether you chose to be reminded
+      are kept in your own iCloud key-value store, so a new device or a reinstall
+      knows them. We cannot see these either.
+    </p>
+    <p>
+      Reminders are made on your device by your device. No server is involved, and
+      they never show an amount, an envelope or a payee.
     </p>
 
     <h2>Text written on your device</h2>
@@ -116,7 +121,8 @@ const schema = [
     <h2>Anonymous statistics and crash reports</h2>
     <p>
       {SITE.name} uses two Google services, <strong>Firebase Analytics</strong> and{' '}
-      <strong>Firebase Crashlytics</strong>.
+      <strong>Firebase Crashlytics</strong>, and, from version 1.7, a third,{' '}
+      <strong>Firebase Remote Config</strong>.
     </p>
     <p><strong>What is sent:</strong></p>
     <ul>
@@ -130,8 +136,19 @@ const schema = [
         never the actual numbers;
       </li>
       <li>
-        the day of the free trial in ranges, such as “days 8–14”, and whether
-        the app is in its trial, after it, or bought;
+        the day of the free trial in ranges, such as “days 8–14”, how long the
+        trial is, and whether the app is showing the sample budget, in its
+        trial, after it, or bought;
+      </li>
+      <li>
+        which steps of the first guide were done or skipped, and whether reminders
+        were chosen (every evening, once a week or none);
+      </li>
+      <li>
+        from version 1.7, a request to Firebase Remote Config asking which version
+        of the purchase screen to show. It carries the random identifier
+        described below, the app and system version, and the device's language,
+        country and time zone;
       </li>
       <li>
         the app version, the interface language, the pay cycle (monthly, every

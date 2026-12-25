@@ -58,7 +58,8 @@ const schema = [
     <p>
       {SITE.name} hat kein Konto, keine Bankverbindungen, keine Werbung und kein
       Tracking. Dein Budget — deine Beträge, Salden, Umschläge, Konten,
-      Empfänger und Notizen — bleibt auf deinen eigenen Geräten.
+      Empfänger und Notizen — bleibt auf deinen eigenen Geräten und, wenn du die
+      Synchronisierung einschaltest, in deiner eigenen privaten iCloud.
     </p>
     <p>
       Ab Version 1.6 sendet {SITE.name} anonyme Statistiken darüber, wie die App
@@ -101,9 +102,15 @@ const schema = [
       alles auf dem Gerät.
     </p>
     <p>
-      Das Startdatum der Testzeit und dein Zahlungsrhythmus liegen in deinem
+      Das Startdatum der Testzeit, dein Zahlungsrhythmus und ob du erinnert werden
+      möchtest, liegen in deinem
       eigenen iCloud-Schlüsselspeicher, damit ein neues Gerät oder eine
       Neuinstallation sie kennt. Auch die können wir nicht sehen.
+    </p>
+    <p>
+      Erinnerungen entstehen auf deinem Gerät und kommen von deinem Gerät. Kein
+      Server ist beteiligt, und sie zeigen nie einen Betrag, einen Umschlag oder
+      einen Empfänger.
     </p>
 
     <h2>Texte, die auf deinem Gerät entstehen</h2>
@@ -118,7 +125,8 @@ const schema = [
     <p>
       {SITE.name} nutzt zwei Google-Dienste,{' '}
       <strong>Firebase Analytics</strong> und{' '}
-      <strong>Firebase Crashlytics</strong>.
+      <strong>Firebase Crashlytics</strong>, und ab Version 1.7 einen dritten,{' '}
+      <strong>Firebase Remote Config</strong>.
     </p>
     <p><strong>Was gesendet wird:</strong></p>
     <ul>
@@ -133,8 +141,19 @@ const schema = [
         heute“, nie die tatsächlichen Zahlen;
       </li>
       <li>
-        der Tag der kostenlosen Testzeit in Spannen, etwa „Tage 8–14“, und ob
-        die App in der Testzeit ist, danach, oder gekauft;
+        der Tag der kostenlosen Testzeit in Spannen, etwa „Tage 8–14“, wie
+        lang die Testzeit ist, und ob die App das Beispielbudget zeigt, in der
+        Testzeit ist, danach, oder gekauft;
+      </li>
+      <li>
+        welche Schritte der ersten Anleitung erledigt oder übersprungen wurden, und
+        ob Erinnerungen gewählt wurden (jeden Abend, einmal pro Woche oder keine);
+      </li>
+      <li>
+        ab Version 1.7 eine Anfrage an Firebase Remote Config, welche Fassung des
+        Kaufbildschirms gezeigt werden soll. Sie enthält die unten beschriebene
+        zufällige Kennung, die App- und Systemversion sowie Sprache, Land und
+        Zeitzone des Geräts;
       </li>
       <li>
         die App-Version, die Sprache der Oberfläche, der Zahlungsrhythmus
